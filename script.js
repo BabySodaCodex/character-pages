@@ -25,7 +25,7 @@ async function loadPage() {
 
     showCards(data.results);
 
-    
+
   } catch (error) {
     console.log(error);
     statusText.textContent = "Can't reach the Rick and Morty server. Check your internet and try again.";
@@ -66,3 +66,17 @@ function showCards(characters) {
 }
 
 loadPage();
+
+function nextPage() {
+  page = page + 1;
+  loadPage();
+}
+
+nextButton.addEventListener("click", nextPage);
+
+function prevPage() {
+  page = page - 1;
+  loadPage();
+}
+
+prevButton.addEventListener("click", prevPage);
